@@ -1,6 +1,7 @@
 import { View } from 'react-native'
 import {globalStyles} from "../../../styles/global";
-import {Link} from "expo-router";
+import {Link, Redirect} from "expo-router";
+import {useUser} from "../../../contexts/UserContext";
 
 export default function AuthIndex(){
     return (

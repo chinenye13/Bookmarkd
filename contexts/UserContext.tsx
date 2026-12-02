@@ -7,6 +7,7 @@ type UserContextType = {
     login: (email: string, password: string) => Promise<void>;
     signup: (email: string, password: string) => Promise<void>;
     logout: () => Promise<void>;
+    authChecked: boolean;
 };
 
 type UserProviderProps = {
@@ -17,11 +18,12 @@ type UserProviderProps = {
 export const UserContext = createContext<UserContextType | null>(null);
 
 export function useUser() {
-    return useContext(UserContext)
+    return useContext(UserContext);
 }
 
 export function UserProvider ({ children }: UserProviderProps) {
     const [user, setUser] = useState<Models.User<Models.Preferences> | null>(null)
+    const [authChecked, setAuthChecked] = useState<boolean>(false)
 
     async function login(email:string, password:string): Promise<void> {
         await account.createEmailPasswordSession({
@@ -42,7 +44,7 @@ export function UserProvider ({ children }: UserProviderProps) {
             await login(email, password);
         }
         catch(err){
-            console.log(err)
+            console.log(err);
         }
     }
 
@@ -58,6 +60,9 @@ export function UserProvider ({ children }: UserProviderProps) {
         } catch (err) {
             setUser(null);
         }
+        finally {
+            setAuthChecked(true);
+        }
     }
 
     useEffect(() => {
@@ -65,7 +70,7 @@ export function UserProvider ({ children }: UserProviderProps) {
     }, []);
 
     return (
-        <UserContext.Provider value={{ user, login, signup, logout }}>
+        <UserContext.Provider value={{ user, login, signup, logout, authChecked }}>
             {children}
         </UserContext.Provider>
     );

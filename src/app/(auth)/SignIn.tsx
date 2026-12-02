@@ -10,7 +10,6 @@ export default function SignIn(){
     const [password, setPassword] = useState("");
 
     const user = useUser();
-    console.log(user?.user);
 
     const handleSubmit = async () => {
         user?.login(email, password);
